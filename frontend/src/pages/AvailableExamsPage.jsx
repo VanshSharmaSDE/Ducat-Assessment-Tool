@@ -12,7 +12,6 @@ import {
   Search,
   Filter,
   Check,
-  RotateCw,
   Laptop
 } from 'lucide-react';
 
@@ -22,11 +21,9 @@ export default function AvailableExamsPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
 
   const loadExams = async () => {
     try {
-      setRefreshing(true);
       const res = await api.get('/exams');
       const list = res.data.data.exams || [];
       setExams(list);
@@ -35,7 +32,6 @@ export default function AvailableExamsPage() {
       console.error('Error fetching exams:', err);
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
   };
 
@@ -110,16 +106,6 @@ export default function AvailableExamsPage() {
             <option value="COMPLETED">My Completed</option>
             <option value="EXPIRED">Expired</option>
           </select>
-
-          <button
-            onClick={loadExams}
-            disabled={refreshing}
-            className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
-            title="Refresh Assessments"
-          >
-            <RotateCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-blue-600' : ''}`} />
-            <span>Refresh</span>
-          </button>
         </div>
       </div>
 

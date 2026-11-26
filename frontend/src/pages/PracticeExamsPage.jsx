@@ -9,7 +9,6 @@ import {
   AlertCircle,
   ArrowRight,
   Search,
-  RotateCw,
   Sparkles,
   Layers,
   Terminal,
@@ -22,13 +21,11 @@ export default function PracticeExamsPage() {
   const [exams, setExams] = useState([]);
   const [filteredExams, setFilteredExams] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [difficultyFilter, setDifficultyFilter] = useState('ALL');
 
   const loadPracticeExams = async () => {
     try {
-      setRefreshing(true);
       const res = await api.get('/exams/practice');
       const list = res.data.data.exams || [];
       setExams(list);
@@ -37,7 +34,6 @@ export default function PracticeExamsPage() {
       console.error('Failed to load practice exams:', err);
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
   };
 
@@ -84,16 +80,6 @@ export default function PracticeExamsPage() {
             Free interactive assessments to test the software, practice IDE shortcuts, and preview proctoring before real exams.
           </p>
         </div>
-
-        {/* Refresh Action */}
-        <button
-          onClick={loadPracticeExams}
-          disabled={refreshing}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer shadow-sm self-start sm:self-center"
-        >
-          <RotateCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-blue-600' : ''}`} />
-          <span>Refresh</span>
-        </button>
       </div>
 
       {/* Information Banner (Resource Conservation Policy) */}
