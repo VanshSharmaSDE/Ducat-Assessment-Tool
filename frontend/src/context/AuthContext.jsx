@@ -45,6 +45,23 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     async function loadUser() {
+      // Isolated Developer Preview Context (ONLY active when VITE_DEV_PREVIEW_MODE=true in .dev-preview)
+      if (import.meta.env.VITE_DEV_PREVIEW_MODE === 'true' && typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        const previewRole = params.get('devPreviewRole');
+        if (previewRole && ['ADMIN', 'FACULTY', 'USER', 'DEVELOPER'].includes(previewRole)) {
+          setUser({
+            _id: `preview-${previewRole.toLowerCase()}`,
+            name: `Preview ${previewRole}`,
+            email: `preview-${previewRole.toLowerCase()}@sandbox.local`,
+            role: previewRole === 'DEVELOPER' ? 'ADMIN' : previewRole,
+            theme: localStorage.getItem('theme') || 'light',
+          });
+          setLoading(false);
+          return;
+        }
+      }
+
       const token = localStorage.getItem('accessToken');
       if (!token) {
         setLoading(false);
