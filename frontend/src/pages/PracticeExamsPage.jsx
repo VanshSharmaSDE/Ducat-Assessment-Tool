@@ -82,22 +82,6 @@ export default function PracticeExamsPage() {
         </div>
       </div>
 
-      {/* Information Banner (Resource Conservation Policy) */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="font-bold text-sm text-slate-800 dark:text-slate-100 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#4f6bf7]" />
-            Unlimited Practice with Daily Resource Conservation
-          </span>
-          <span className="text-xs font-mono text-slate-600 dark:text-slate-300 font-semibold bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
-            Rate Limit: Max 2 Attempts / Day per Test
-          </span>
-        </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-          You can attempt practice tests again and again without any long-term limit. To prevent server overload and conserve Docker execution resources, each test allows up to <strong>2 attempts per calendar day</strong>. All completed practice submissions appear in your <strong>My Results</strong> section with full Docker test evaluation breakdowns and PDF scorecards.
-        </p>
-      </div>
-
       {/* Search and Filters */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
@@ -162,21 +146,20 @@ export default function PracticeExamsPage() {
 
                     {/* Rate Limit Status Badge */}
                     <span
-                      className={`text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-lg border ${
-                        isInProgress
+                      className={`text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-lg border ${isInProgress
                           ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800'
                           : isLimitReached
-                          ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
-                          : attemptsToday > 0
-                          ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
-                          : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                      }`}
+                            ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
+                            : attemptsToday > 0
+                              ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+                              : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                        }`}
                     >
                       {isInProgress
                         ? 'Session in Progress'
                         : isLimitReached
-                        ? 'Daily Limit: 2/2 Used Today'
-                        : `${attemptsRemaining} of ${maxDailyAttempts} attempts left today`}
+                          ? 'Daily Limit: 2/2 Used Today'
+                          : `${attemptsRemaining} of ${maxDailyAttempts} attempts left today`}
                     </span>
                   </div>
 
