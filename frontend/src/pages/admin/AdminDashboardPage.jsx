@@ -366,31 +366,50 @@ export default function AdminDashboardPage() {
             </h3>
             <span className="text-[11px] text-slate-400">Pass vs Fail ratio</span>
           </div>
-          <div className="h-64 w-full flex items-center justify-center">
+          <div className="h-64 w-full flex flex-col items-center justify-center">
             {outcomeData.length === 0 ? (
               <div className="text-xs text-slate-400">No completed evaluations yet</div>
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '8px', color: '#1e293b', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                  />
-                  <Pie
-                    data={outcomeData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={55}
-                    outerRadius={80}
-                    paddingAngle={4}
-                    dataKey="count"
-                    label={({ name, percent }) => `${name} (${(percent * 100).toFixed(0)}%)`}
-                  >
-                    {outcomeData.map((entry, index) => (
-                      <Cell key={`outcome-${index}`} fill={entry.color || DIFFICULTY_COLORS[index % DIFFICULTY_COLORS.length]} />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
+              <>
+                <div className="h-44 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Tooltip
+                        contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '8px', color: '#1e293b', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                      />
+                      <Pie
+                        data={outcomeData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={46}
+                        outerRadius={70}
+                        paddingAngle={4}
+                        dataKey="count"
+                      >
+                        {outcomeData.map((entry, index) => (
+                          <Cell key={`outcome-${index}`} fill={entry.color || DIFFICULTY_COLORS[index % DIFFICULTY_COLORS.length]} />
+                        ))}
+                      </Pie>
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-2 text-xs">
+                  {(() => {
+                    const total = outcomeData.reduce((sum, item) => sum + (item.count || 0), 0);
+                    return outcomeData.map((entry, index) => {
+                      const pct = total > 0 ? Math.round((entry.count / total) * 100) : 0;
+                      const color = entry.color || DIFFICULTY_COLORS[index % DIFFICULTY_COLORS.length];
+                      return (
+                        <div key={`outcome-legend-${index}`} className="flex items-center gap-1.5 text-slate-600">
+                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
+                          <span className="font-medium">{entry.name}</span>
+                          <span className="text-slate-400 font-semibold">({pct}%)</span>
+                        </div>
+                      );
+                    });
+                  })()}
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -403,31 +422,50 @@ export default function AdminDashboardPage() {
             </h3>
             <span className="text-[11px] text-slate-400">Catalog balance</span>
           </div>
-          <div className="h-64 w-full flex items-center justify-center">
+          <div className="h-64 w-full flex flex-col items-center justify-center">
             {difficultyData.length === 0 ? (
               <div className="text-xs text-slate-400">No questions available</div>
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '8px', color: '#1e293b', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                  />
-                  <Pie
-                    data={difficultyData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={55}
-                    outerRadius={80}
-                    paddingAngle={4}
-                    dataKey="count"
-                    label={({ name, percent }) => `${name} (${(percent * 100).toFixed(0)}%)`}
-                  >
-                    {difficultyData.map((entry, index) => (
-                      <Cell key={`diff-${index}`} fill={DIFFICULTY_COLORS[index % DIFFICULTY_COLORS.length]} />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
+              <>
+                <div className="h-44 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Tooltip
+                        contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '8px', color: '#1e293b', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                      />
+                      <Pie
+                        data={difficultyData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={46}
+                        outerRadius={70}
+                        paddingAngle={4}
+                        dataKey="count"
+                      >
+                        {difficultyData.map((entry, index) => (
+                          <Cell key={`diff-${index}`} fill={DIFFICULTY_COLORS[index % DIFFICULTY_COLORS.length]} />
+                        ))}
+                      </Pie>
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-2 text-xs">
+                  {(() => {
+                    const total = difficultyData.reduce((sum, item) => sum + (item.count || 0), 0);
+                    return difficultyData.map((entry, index) => {
+                      const pct = total > 0 ? Math.round((entry.count / total) * 100) : 0;
+                      const color = DIFFICULTY_COLORS[index % DIFFICULTY_COLORS.length];
+                      return (
+                        <div key={`diff-legend-${index}`} className="flex items-center gap-1.5 text-slate-600">
+                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
+                          <span className="font-medium">{entry.name}</span>
+                          <span className="text-slate-400 font-semibold">({pct}%)</span>
+                        </div>
+                      );
+                    });
+                  })()}
+                </div>
+              </>
             )}
           </div>
         </div>
