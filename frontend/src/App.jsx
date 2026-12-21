@@ -38,9 +38,6 @@ import AdminOrganizationsPage from './pages/admin/AdminOrganizationsPage';
 import AdminMcqQuestionsPage from './pages/admin/AdminMcqQuestionsPage';
 import AdminMcqQuestionEditorPage from './pages/admin/AdminMcqQuestionEditorPage';
 
-// Isolated Developer Control Center
-import DeveloperRoutes from './modules/developer/DeveloperRoutes';
-
 // Helper to determine destination by role
 export const getRoleHomeRoute = (role) => {
   if (role === 'ADMIN' || role === 'FACULTY') {
@@ -173,9 +170,6 @@ export default function App() {
         <Route path="profile" element={<ProfilePage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
-
-      {/* Isolated Developer Control Center */}
-      <Route path="/developer/*" element={<DeveloperRoutes />} />
 
       {/* Catch-all Fallback */}
       <Route path="*" element={<Navigate to="/login" replace />} />
