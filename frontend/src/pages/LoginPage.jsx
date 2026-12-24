@@ -15,7 +15,7 @@ import logo from '../assets/logo.jpeg';
 import loginBg from '../assets/login-bg.jpg';
 
 export default function LoginPage() {
-  const { user, login } = useAuth();
+  const { user, login, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const { showAlert } = useModal();
   const navigate = useNavigate();
@@ -30,13 +30,16 @@ export default function LoginPage() {
   // If already logged in, redirect straight to their respective home
   React.useEffect(() => {
     if (user) {
-      if (user.role === 'ADMIN' || user.role === 'FACULTY') {
-        navigate('/admin', { replace: true });
+      if (user.role === 'ADMIN') {
+        logout();
+        setError('Administrators must sign in through the Admin Portal.');
+      } else if (user.role === 'FACULTY') {
+        navigate('/faculty', { replace: true });
       } else {
         navigate('/dashboard', { replace: true });
       }
     }
-  }, [user, navigate]);
+  }, [user, navigate, logout]);
 
   // Check if redirected due to concurrent session login or inactivity timeout
   const isConcurrentLogout = new URLSearchParams(location.search).get('reason') === 'concurrent_session';
@@ -63,11 +66,22 @@ export default function LoginPage() {
 
     try {
       const loggedUser = await login(identifier.trim(), password);
-      if (loggedUser.role === 'ADMIN' || loggedUser.role === 'FACULTY') {
-        const target = (from && from.startsWith('/admin')) ? from : '/admin';
+      if (loggedUser.role === 'ADMIN') {
+        await logout();
+        const msg = 'Administrators must sign in through the Admin Portal.';
+        setError(msg);
+        showAlert({
+          title: 'Use Admin Portal',
+          message: msg,
+          type: 'warning',
+        });
+        return;
+      }
+      if (loggedUser.role === 'FACULTY') {
+        const target = (from && from.startsWith('/faculty')) ? from : '/faculty';
         navigate(target, { replace: true });
       } else {
-        const target = (from && from !== '/login' && !from.startsWith('/admin') && !from.startsWith('/faculty'))
+        const target = (from && from !== '/login' && !from.startsWith('/faculty'))
           ? from
           : '/dashboard';
         navigate(target, { replace: true });

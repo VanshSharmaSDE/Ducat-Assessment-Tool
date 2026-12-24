@@ -71,9 +71,8 @@ export default function SettingsPage() {
     }
   };
 
-  const isAdmin = user?.role === 'ADMIN';
   const isFaculty = user?.role === 'FACULTY';
-  const profileUrl = isAdmin || isFaculty ? '/admin/profile' : '/profile';
+  const profileUrl = isFaculty ? '/faculty/profile' : '/profile';
 
   return (
     <div className="p-6 md:p-8 space-y-6 max-w-7xl mx-auto w-full">
@@ -151,8 +150,8 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      {/* Assessment Security (Admin & Faculty) */}
-      {(isAdmin || isFaculty) && (
+      {/* Assessment Security (Faculty) */}
+      {isFaculty && (
         <section className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
           <div className="px-6 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">

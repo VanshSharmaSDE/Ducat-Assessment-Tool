@@ -4,7 +4,7 @@ import { useAuth } from './context/AuthContext';
 
 // Layouts
 import UserLayout from './layouts/UserLayout';
-import AdminLayout from './layouts/AdminLayout';
+import FacultyLayout from './layouts/FacultyLayout';
 import ExamLayout from './layouts/ExamLayout';
 
 // Auth Page
@@ -22,26 +22,24 @@ import SettingsPage from './pages/SettingsPage';
 import StudentGuideFaqPage from './pages/StudentGuideFaqPage';
 import PracticeExamsPage from './pages/PracticeExamsPage';
 
-// Admin & Faculty Pages
-import AdminDashboardPage from './pages/admin/AdminDashboardPage';
-import AdminExamsPage from './pages/admin/AdminExamsPage';
-import AdminExamWizardPage from './pages/admin/AdminExamWizardPage';
-import AdminQuestionsPage from './pages/admin/AdminQuestionsPage';
-import AdminQuestionEditorPage from './pages/admin/AdminQuestionEditorPage';
-import AdminUsersPage from './pages/admin/AdminUsersPage';
-import AdminFacultyPage from './pages/admin/AdminFacultyPage';
-import AdminResultsPage from './pages/admin/AdminResultsPage';
-import AdminResultDetailPage from './pages/admin/AdminResultDetailPage';
-import AdminBatchesPage from './pages/admin/AdminBatchesPage';
-import AdminTechnologiesPage from './pages/admin/AdminTechnologiesPage';
-import AdminOrganizationsPage from './pages/admin/AdminOrganizationsPage';
-import AdminMcqQuestionsPage from './pages/admin/AdminMcqQuestionsPage';
-import AdminMcqQuestionEditorPage from './pages/admin/AdminMcqQuestionEditorPage';
+// Faculty Pages
+import FacultyDashboardPage from './pages/faculty/FacultyDashboardPage';
+import FacultyExamsPage from './pages/faculty/FacultyExamsPage';
+import FacultyExamWizardPage from './pages/faculty/FacultyExamWizardPage';
+import FacultyQuestionsPage from './pages/faculty/FacultyQuestionsPage';
+import FacultyQuestionEditorPage from './pages/faculty/FacultyQuestionEditorPage';
+import FacultyUsersPage from './pages/faculty/FacultyUsersPage';
+import FacultyResultsPage from './pages/faculty/FacultyResultsPage';
+import FacultyResultDetailPage from './pages/faculty/FacultyResultDetailPage';
+import FacultyBatchesPage from './pages/faculty/FacultyBatchesPage';
+import FacultyTechnologiesPage from './pages/faculty/FacultyTechnologiesPage';
+import FacultyMcqQuestionsPage from './pages/faculty/FacultyMcqQuestionsPage';
+import FacultyMcqQuestionEditorPage from './pages/faculty/FacultyMcqQuestionEditorPage';
 
-// Helper to determine destination by role
+// Helper to determine destination by role (Student & Faculty portal only)
 export const getRoleHomeRoute = (role) => {
-  if (role === 'ADMIN' || role === 'FACULTY') {
-    return '/admin';
+  if (role === 'FACULTY') {
+    return '/faculty';
   }
   return '/dashboard';
 };
@@ -58,7 +56,7 @@ function RoleHomeRedirect() {
     );
   }
 
-  if (!user) {
+  if (!user || user.role === 'ADMIN') {
     return <Navigate to="/login" replace />;
   }
 
@@ -78,7 +76,7 @@ function RequireAuth({ children, allowedRoles }) {
     );
   }
 
-  if (!user) {
+  if (!user || user.role === 'ADMIN') {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
@@ -103,7 +101,7 @@ export default function App() {
       <Route
         path="/exams/:id/take"
         element={
-          <RequireAuth allowedRoles={['USER', 'FACULTY', 'ADMIN']}>
+          <RequireAuth allowedRoles={['USER', 'FACULTY']}>
             <ExamLayout />
           </RequireAuth>
         }
@@ -131,42 +129,30 @@ export default function App() {
         <Route path="/settings" element={<SettingsPage />} />
       </Route>
 
-      {/* Faculty Shortcut Route - seamlessly routes to Admin & Faculty Control Hub */}
-      <Route
-        path="/faculty/*"
-        element={
-          <RequireAuth allowedRoles={['FACULTY', 'ADMIN']}>
-            <Navigate to="/admin" replace />
-          </RequireAuth>
-        }
-      />
-
-      {/* Admin & Faculty Portal Routes */}
+      {/* Faculty Portal Routes */}
       <Route
         element={
-          <RequireAuth allowedRoles={['ADMIN', 'FACULTY']}>
-            <AdminLayout />
+          <RequireAuth allowedRoles={['FACULTY']}>
+            <FacultyLayout />
           </RequireAuth>
         }
-        path="/admin"
+        path="/faculty"
       >
-        <Route index element={<AdminDashboardPage />} />
-        <Route path="exams" element={<AdminExamsPage />} />
-        <Route path="exams/new" element={<AdminExamWizardPage />} />
-        <Route path="exams/:id/edit" element={<AdminExamWizardPage />} />
-        <Route path="questions" element={<AdminQuestionsPage />} />
-        <Route path="questions/new" element={<AdminQuestionEditorPage />} />
-        <Route path="questions/:id/edit" element={<AdminQuestionEditorPage />} />
-        <Route path="mcq-questions" element={<AdminMcqQuestionsPage />} />
-        <Route path="mcq-questions/new" element={<AdminMcqQuestionEditorPage />} />
-        <Route path="mcq-questions/:id/edit" element={<AdminMcqQuestionEditorPage />} />
-        <Route path="users" element={<AdminUsersPage />} />
-        <Route path="technologies" element={<AdminTechnologiesPage />} />
-        <Route path="batches" element={<AdminBatchesPage />} />
-        <Route path="organizations" element={<AdminOrganizationsPage />} />
-        <Route path="faculty" element={<AdminFacultyPage />} />
-        <Route path="results" element={<AdminResultsPage />} />
-        <Route path="results/:id" element={<AdminResultDetailPage />} />
+        <Route index element={<FacultyDashboardPage />} />
+        <Route path="exams" element={<FacultyExamsPage />} />
+        <Route path="exams/new" element={<FacultyExamWizardPage />} />
+        <Route path="exams/:id/edit" element={<FacultyExamWizardPage />} />
+        <Route path="questions" element={<FacultyQuestionsPage />} />
+        <Route path="questions/new" element={<FacultyQuestionEditorPage />} />
+        <Route path="questions/:id/edit" element={<FacultyQuestionEditorPage />} />
+        <Route path="mcq-questions" element={<FacultyMcqQuestionsPage />} />
+        <Route path="mcq-questions/new" element={<FacultyMcqQuestionEditorPage />} />
+        <Route path="mcq-questions/:id/edit" element={<FacultyMcqQuestionEditorPage />} />
+        <Route path="users" element={<FacultyUsersPage />} />
+        <Route path="technologies" element={<FacultyTechnologiesPage />} />
+        <Route path="batches" element={<FacultyBatchesPage />} />
+        <Route path="results" element={<FacultyResultsPage />} />
+        <Route path="results/:id" element={<FacultyResultDetailPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
