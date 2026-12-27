@@ -186,15 +186,14 @@ const FACULTY_ROUTE_MAP = [
 ];
 
 const MCP_TOOLS = [
-  { name: 'get_my_profile', desc: 'Reads your faculty profile, organization, and assigned technologies.' },
-  { name: 'list_my_batches', desc: 'Lists active batches created by or assigned to your account.' },
-  { name: 'list_my_technologies', desc: 'Lists active technologies available in your organization.' },
-  { name: 'create_technology', desc: 'Creates a new Technology track in your organization if missing.' },
-  { name: 'create_batch', desc: 'Creates a new student Batch under an existing Technology if missing.' },
-  { name: 'list_my_questions', desc: 'Searches your existing Coding and MCQ bank so AI can reuse questions.' },
-  { name: 'create_mcq_question', desc: 'Creates an MCQ with options, 0-based correctAnswer, difficulty, marks, and explanation.' },
-  { name: 'create_coding_question', desc: 'Creates a coding problem along with starter code, examples, and test cases in one step.' },
-  { name: 'create_draft_exam', desc: 'Creates a DRAFT exam (requires both Technology and Batch; never auto-published).' },
+  { name: 'get_my_profile / get_my_dashboard_stats', desc: 'Profile, portal URLs, and full faculty analytics summary.' },
+  { name: 'Technologies (CRUD)', desc: 'list_my_technologies, create_technology, update_technology, delete_technology (confirm required).' },
+  { name: 'Batches (CRUD)', desc: 'list_my_batches, create_batch, update_batch, delete_batch (confirm required).' },
+  { name: 'Students (CRUD)', desc: 'list_my_students, create_student, update_student, toggle_student_status (confirm), delete_student (confirm).' },
+  { name: 'Questions & Test Cases', desc: 'list_my_questions, get_question_details, create/update MCQ & coding questions, add_test_cases, delete_question (confirm).' },
+  { name: 'Exams (Full Lifecycle)', desc: 'list_my_exams, get_exam_details, create_draft_exam (requires tech + batch), update_exam, publish_exam (confirm), unpublish_exam (confirm), delete_exam (confirm).' },
+  { name: 'Results & Retakes', desc: 'list_exam_results, get_result_details (with violation log), allow_student_retake (confirm required).' },
+  { name: 'Security Settings', desc: 'update_laptop_restriction to enforce >= 1024px desktop/laptop logins for your students.' },
 ];
 
 export default function DocsPage() {

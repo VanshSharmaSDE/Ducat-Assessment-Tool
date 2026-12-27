@@ -39,7 +39,12 @@ app.use(
 );
 const allowedOrigins = [
   config.clientUrl,
+  config.studentUrl,
+  config.facultyUrl,
+  config.adminUrl,
+  config.apiUrl,
   'https://skillcodex.tech',
+  'https://www.skillcodex.tech',
   'https://faculty.skillcodex.tech',
   'https://admin.skillcodex.tech',
   'https://api.skillcodex.tech',

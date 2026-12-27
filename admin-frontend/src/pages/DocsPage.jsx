@@ -81,14 +81,16 @@ const ACCESS_MATRIX = [
 
 const MCP_TOOLS = [
   'get_my_profile',
-  'list_my_batches',
-  'list_my_technologies',
-  'create_technology',
-  'create_batch',
-  'list_my_questions',
-  'create_mcq_question',
-  'create_coding_question',
-  'create_draft_exam',
+  'get_my_dashboard_stats',
+  'technologies (CRUD)',
+  'batches (CRUD)',
+  'students (CRUD + status)',
+  'questions & test cases (CRUD)',
+  'create_draft_exam / update_exam',
+  'publish_exam / unpublish_exam (confirm)',
+  'delete_exam (confirm)',
+  'results & allow_student_retake (confirm)',
+  'update_laptop_restriction',
 ];
 
 const ADMIN_FAQS = [

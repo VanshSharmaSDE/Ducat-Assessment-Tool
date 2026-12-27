@@ -7,6 +7,10 @@ export const config = {
   env: process.env.NODE_ENV || 'development',
   port: parseInt(process.env.PORT || '5000', 10),
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  studentUrl: process.env.STUDENT_URL || process.env.CLIENT_URL || 'http://localhost:5173',
+  facultyUrl: process.env.FACULTY_URL || 'http://localhost:5175',
+  adminUrl: process.env.ADMIN_URL || 'http://localhost:5174',
+  apiUrl: process.env.API_URL || `http://localhost:${parseInt(process.env.PORT || '5000', 10)}`,
 
   mongo: {
     uri: process.env.MONGO_URI || 'mongodb://localhost:27017/coding_assessment',

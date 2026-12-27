@@ -17,13 +17,15 @@ function getMcpEndpointUrl() {
     return `${envUrl.trim().replace(/\/api\/?$/, '').replace(/\/$/, '')}/mcp`;
   }
   if (typeof window !== 'undefined' && window.location) {
-    // In local dev, backend runs on port 5000 while Vite runs on 5173
-    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-      return `${window.location.protocol}//${window.location.hostname}:5000/mcp`;
+    const { protocol, hostname } = window.location;
+    // In local dev, backend runs on port 5000 while Vite runs on 5175
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      return `${protocol}//${hostname}:5000/mcp`;
     }
-    return `${window.location.origin}/mcp`;
+    const rootHost = hostname.replace(/^(www|admin|faculty|student)\./, '');
+    return `${protocol}//api.${rootHost}/mcp`;
   }
-  return 'http://localhost:5000/mcp';
+  return 'https://api.skillcodex.tech/mcp';
 }
 
 export default function FacultyMcpSettingsCard() {
