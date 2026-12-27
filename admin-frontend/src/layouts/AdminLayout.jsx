@@ -23,6 +23,7 @@ import {
   CheckSquare,
   Settings,
   FolderTree,
+  FileText,
 } from 'lucide-react';
 
 export default function AdminLayout() {
@@ -48,6 +49,7 @@ export default function AdminLayout() {
     ...(isSuperAdmin ? [{ label: 'Organizations', path: '/admin/organizations', icon: Building2 }] : []),
     ...(isSuperAdmin ? [{ label: 'Faculty Management', path: '/admin/faculty', icon: GraduationCap }] : []),
     { label: isSuperAdmin ? 'Results & Reports' : 'Student Results', path: '/admin/results', icon: Award },
+    { label: 'Documentation', path: '/admin/docs', icon: FileText },
     { label: isSuperAdmin ? 'Admin Profile' : 'Faculty Profile', path: '/admin/profile', icon: User },
     { label: 'Settings', path: '/admin/settings', icon: Settings },
   ];

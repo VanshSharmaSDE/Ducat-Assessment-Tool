@@ -13,6 +13,8 @@ import { seedPracticeExams } from './scripts/seedPracticeExams.js';
 import { generalLimiter } from './middleware/rateLimiter.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import apiRouter from './routes/index.js';
+import { handleFacultyMcpRequest, handleUnsupportedMcpMethod } from './mcp/mcpHttpHandler.js';
+import mcpOAuthRoutes from './mcp/mcpOAuthRoutes.js';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -87,6 +89,14 @@ app.use('/api', generalLimiter);
 
 // Mount API routes
 app.use('/api', apiRouter);
+
+// Faculty-only Remote MCP OAuth Discovery & Login Routes
+app.use('/', mcpOAuthRoutes);
+
+// Faculty-only Remote MCP Endpoint (Streamable HTTP, stateless)
+app.post('/mcp', handleFacultyMcpRequest);
+app.get('/mcp', handleUnsupportedMcpMethod);
+app.delete('/mcp', handleUnsupportedMcpMethod);
 
 // Error handling
 app.use(notFoundHandler);

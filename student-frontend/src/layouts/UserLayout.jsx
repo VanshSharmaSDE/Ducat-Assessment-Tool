@@ -15,8 +15,8 @@ import {
   ShieldCheck,
   ChevronRight,
   Settings,
-  HelpCircle,
   FlaskConical,
+  FileText,
 } from 'lucide-react';
 
 export default function UserLayout() {
@@ -34,7 +34,7 @@ export default function UserLayout() {
     { label: 'Available Exams', path: '/exams', icon: BookOpen },
     { label: 'Practice Tests', path: '/practice', icon: FlaskConical },
     { label: 'My Results', path: '/results', icon: Award },
-    { label: 'Instructions & FAQ', path: '/faq', icon: HelpCircle },
+    { label: 'Documentation', path: '/docs', icon: FileText },
     { label: 'Profile', path: '/profile', icon: User },
     { label: 'Settings', path: '/settings', icon: Settings },
   ];

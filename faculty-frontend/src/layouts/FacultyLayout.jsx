@@ -19,6 +19,7 @@ import {
   CheckSquare,
   Settings,
   FolderTree,
+  FileText,
 } from 'lucide-react';
 
 export default function FacultyLayout() {
@@ -40,6 +41,7 @@ export default function FacultyLayout() {
     { label: 'My Technologies', path: '/faculty/technologies', icon: Layers },
     { label: 'My Batches', path: '/faculty/batches', icon: FolderTree },
     { label: 'Student Results', path: '/faculty/results', icon: Award },
+    { label: 'Documentation', path: '/docs', icon: FileText },
     { label: 'Faculty Profile', path: '/faculty/profile', icon: User },
     { label: 'Settings', path: '/faculty/settings', icon: Settings },
   ];

@@ -13,6 +13,7 @@ import LoginPage from './pages/LoginPage';
 import CodingExamPage from './pages/CodingExamPage';
 import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
+import DocsPage from './pages/DocsPage';
 
 // Admin Pages
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
@@ -90,6 +91,9 @@ export default function App() {
         <Route index element={<CodingExamPage />} />
       </Route>
 
+      {/* Standalone /docs shortcut */}
+      <Route path="/docs" element={<Navigate to="/admin/docs" replace />} />
+
       {/* Admin Portal Routes */}
       <Route
         element={
@@ -116,6 +120,7 @@ export default function App() {
         <Route path="faculty" element={<AdminFacultyPage />} />
         <Route path="results" element={<AdminResultsPage />} />
         <Route path="results/:id" element={<AdminResultDetailPage />} />
+        <Route path="docs" element={<DocsPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>

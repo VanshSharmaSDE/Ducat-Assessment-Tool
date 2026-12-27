@@ -3,24 +3,17 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 
 // Layouts
-import UserLayout from './layouts/UserLayout';
 import FacultyLayout from './layouts/FacultyLayout';
 import ExamLayout from './layouts/ExamLayout';
 
 // Auth Page
 import LoginPage from './pages/LoginPage';
 
-// Candidate Pages
-import UserDashboard from './pages/UserDashboard';
-import AvailableExamsPage from './pages/AvailableExamsPage';
-import ExamInstructionPage from './pages/ExamInstructionPage';
+// Shared / Preview Pages
 import CodingExamPage from './pages/CodingExamPage';
-import UserResultsPage from './pages/UserResultsPage';
-import ResultDetailPage from './pages/ResultDetailPage';
 import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
-import StudentGuideFaqPage from './pages/StudentGuideFaqPage';
-import PracticeExamsPage from './pages/PracticeExamsPage';
+import DocsPage from './pages/DocsPage';
 
 // Faculty Pages
 import FacultyDashboardPage from './pages/faculty/FacultyDashboardPage';
@@ -36,16 +29,7 @@ import FacultyTechnologiesPage from './pages/faculty/FacultyTechnologiesPage';
 import FacultyMcqQuestionsPage from './pages/faculty/FacultyMcqQuestionsPage';
 import FacultyMcqQuestionEditorPage from './pages/faculty/FacultyMcqQuestionEditorPage';
 
-// Helper to determine destination by role (Student & Faculty portal only)
-export const getRoleHomeRoute = (role) => {
-  if (role === 'FACULTY') {
-    return '/faculty';
-  }
-  return '/dashboard';
-};
-
-// Root route resolver to automatically direct users based on role
-function RoleHomeRedirect() {
+function FacultyHomeRedirect() {
   const { user, loading } = useAuth();
 
   if (loading) {
@@ -56,15 +40,14 @@ function RoleHomeRedirect() {
     );
   }
 
-  if (!user || user.role === 'ADMIN') {
+  if (!user || user.role !== 'FACULTY') {
     return <Navigate to="/login" replace />;
   }
 
-  return <Navigate to={getRoleHomeRoute(user.role)} replace />;
+  return <Navigate to="/faculty" replace />;
 }
 
-// Protected Route Guard
-function RequireAuth({ children, allowedRoles }) {
+function RequireFacultyAuth({ children }) {
   const { user, loading } = useAuth();
   const location = useLocation();
 
@@ -76,13 +59,8 @@ function RequireAuth({ children, allowedRoles }) {
     );
   }
 
-  if (!user || user.role === 'ADMIN') {
+  if (!user || user.role !== 'FACULTY') {
     return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  // If user role is not permitted on this route, redirect to their proper portal
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to={getRoleHomeRoute(user.role)} replace />;
   }
 
   return children;
@@ -94,47 +72,39 @@ export default function App() {
       {/* Public Auth Route */}
       <Route path="/login" element={<LoginPage />} />
 
-      {/* Root Landing Route - strictly directs by authentication & role */}
-      <Route path="/" element={<RoleHomeRedirect />} />
+      {/* Root Landing Route */}
+      <Route path="/" element={<FacultyHomeRedirect />} />
 
-      {/* Fullscreen Exam Session Route */}
+      {/* Fullscreen Exam Preview Route */}
       <Route
         path="/exams/:id/take"
         element={
-          <RequireAuth allowedRoles={['USER', 'FACULTY']}>
+          <RequireFacultyAuth>
             <ExamLayout />
-          </RequireAuth>
+          </RequireFacultyAuth>
         }
       >
         <Route index element={<CodingExamPage />} />
       </Route>
 
-      {/* Candidate Portal Routes - Strictly for USER/Student role */}
+      {/* Separate Documentation Route (Faculty + Student Docs) */}
       <Route
+        path="/docs"
         element={
-          <RequireAuth allowedRoles={['USER']}>
-            <UserLayout />
-          </RequireAuth>
+          <RequireFacultyAuth>
+            <FacultyLayout />
+          </RequireFacultyAuth>
         }
       >
-        <Route path="/dashboard" element={<UserDashboard />} />
-        <Route path="/exams" element={<AvailableExamsPage />} />
-        <Route path="/practice" element={<PracticeExamsPage />} />
-        <Route path="/exams/:id/instructions" element={<ExamInstructionPage />} />
-        <Route path="/results" element={<UserResultsPage />} />
-        <Route path="/results/:id" element={<ResultDetailPage />} />
-        <Route path="/faq" element={<StudentGuideFaqPage />} />
-        <Route path="/instructions-faq" element={<StudentGuideFaqPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/settings" element={<SettingsPage />} />
+        <Route index element={<DocsPage />} />
       </Route>
 
       {/* Faculty Portal Routes */}
       <Route
         element={
-          <RequireAuth allowedRoles={['FACULTY']}>
+          <RequireFacultyAuth>
             <FacultyLayout />
-          </RequireAuth>
+          </RequireFacultyAuth>
         }
         path="/faculty"
       >

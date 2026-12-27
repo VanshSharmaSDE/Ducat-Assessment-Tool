@@ -27,16 +27,18 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // If already logged in, redirect straight to their respective home
+  // If already logged in as FACULTY, redirect to faculty dashboard
   React.useEffect(() => {
     if (user) {
-      if (user.role === 'ADMIN') {
-        logout();
-        setError('Administrators must sign in through the Admin Portal.');
-      } else if (user.role === 'FACULTY') {
+      if (user.role === 'FACULTY') {
         navigate('/faculty', { replace: true });
       } else {
-        navigate('/dashboard', { replace: true });
+        logout();
+        setError(
+          user.role === 'ADMIN'
+            ? 'Administrators must sign in through the Admin Portal.'
+            : 'Students must sign in through the Student Portal.'
+        );
       }
     }
   }, [user, navigate, logout]);
@@ -49,7 +51,7 @@ export default function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!identifier.trim()) {
-      const msg = 'Please enter your Student ID, Faculty ID, or Email address.';
+      const msg = 'Please enter your Faculty ID or Email address.';
       setError(msg);
       showAlert({ title: 'Credentials Required', message: msg, type: 'warning' });
       return;
@@ -66,28 +68,24 @@ export default function LoginPage() {
 
     try {
       const loggedUser = await login(identifier.trim(), password);
-      if (loggedUser.role === 'ADMIN') {
+      if (loggedUser.role !== 'FACULTY') {
         await logout();
-        const msg = 'Administrators must sign in through the Admin Portal.';
+        const msg =
+          loggedUser.role === 'ADMIN'
+            ? 'Administrators must sign in through the Admin Portal.'
+            : 'Students must sign in through the Student Portal.';
         setError(msg);
         showAlert({
-          title: 'Use Admin Portal',
+          title: loggedUser.role === 'ADMIN' ? 'Use Admin Portal' : 'Use Student Portal',
           message: msg,
           type: 'warning',
         });
         return;
       }
-      if (loggedUser.role === 'FACULTY') {
-        const target = (from && from.startsWith('/faculty')) ? from : '/faculty';
-        navigate(target, { replace: true });
-      } else {
-        const target = (from && from !== '/login' && !from.startsWith('/faculty'))
-          ? from
-          : '/dashboard';
-        navigate(target, { replace: true });
-      }
+      const target = from && from.startsWith('/faculty') ? from : '/faculty';
+      navigate(target, { replace: true });
     } catch (err) {
-      const msg = err.response?.data?.message || 'Invalid Student ID, Faculty ID, or password';
+      const msg = err.response?.data?.message || 'Invalid Faculty ID or password';
       setError(msg);
       showAlert({
         title: 'Authentication Failed',
@@ -157,7 +155,7 @@ export default function LoginPage() {
               CodeAssess
             </span>
             <span className="text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300 font-semibold mt-1">
-              Assessment Core
+              Faculty Portal
             </span>
           </div>
         </div>
@@ -180,10 +178,10 @@ export default function LoginPage() {
         <div className="w-full lg:w-auto flex justify-center lg:justify-end">
           <div className="w-full max-w-[430px] sm:max-w-[450px] bg-white dark:bg-slate-900 rounded-[28px] sm:rounded-[32px] p-7 sm:p-9 lg:p-10 shadow-2xl shadow-slate-900/15 dark:shadow-black/70 border border-slate-200/90 dark:border-slate-800 transition-all duration-500">
             <h2 className="text-2xl sm:text-[28px] font-black text-slate-900 dark:text-white tracking-tight">
-              Sign in to CodeAssess
+              Faculty Sign In
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 mb-6">
-              Enter your credentials to access your assessment workspace.
+              Enter your faculty credentials to manage exams, question banks, and batches.
             </p>
 
             {/* Concurrent Session Alert */}
@@ -211,7 +209,7 @@ export default function LoginPage() {
                   autoComplete="username"
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="Email or Student / Faculty ID"
+                  placeholder="Email or Faculty ID"
                   className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-sm focus:outline-none focus:border-blue-600 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-950/50 transition-all shadow-sm"
                 />
               </div>
