@@ -43,6 +43,7 @@ export default function UserResultsPage() {
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Review your performance scores and question evaluations</p>
       </div>
 
+      <div data-tour="student-results-grid">
       {results.length === 0 ? (
         <div className="p-12 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 shadow-sm">
           <Award className="w-12 h-12 mx-auto text-slate-400 dark:text-slate-500 mb-3" />
@@ -161,6 +162,7 @@ export default function UserResultsPage() {
           })}
         </div>
       )}
+    </div>
     </div>
   );
 }

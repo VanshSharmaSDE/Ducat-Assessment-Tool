@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { START_TOUR_EVENT } from '../components/GuidedTour';
 import {
   BookOpen,
   Search,
@@ -252,8 +253,19 @@ export default function DocsPage() {
           </p>
         </div>
 
-        {/* Search */}
-        <div className="relative w-full sm:w-80">
+        {/* Search + Tour Button */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+          <button
+            type="button"
+            data-tour="docs-replay-tour"
+            onClick={() => window.dispatchEvent(new CustomEvent(START_TOUR_EVENT))}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4f6bf7] hover:bg-blue-700 text-white text-xs font-semibold shadow-sm shadow-[#4f6bf7]/25 transition-colors cursor-pointer shrink-0"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Take Tour Again</span>
+          </button>
+
+          <div data-tour="docs-search" className="relative w-full sm:w-72">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -270,11 +282,12 @@ export default function DocsPage() {
               ✕
             </button>
           )}
+          </div>
         </div>
       </div>
 
       {/* Role Filter (Visible ONLY to Faculty) + Section Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <div data-tour="docs-tabs" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setSectionTab('ALL')}

@@ -127,7 +127,7 @@ export default function FacultyDashboardPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div data-tour="faculty-header-actions" className="flex flex-wrap items-center gap-2.5">
           <Link
             to="/faculty/results"
             className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl border border-slate-200 shadow-sm transition-all flex items-center gap-1.5"
@@ -146,7 +146,7 @@ export default function FacultyDashboardPage() {
       </div>
 
       {/* Primary KPI Grid (8 Centralized Metrics) */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div data-tour="faculty-kpi-grid" className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Candidates - Featured Gradient Card 1 */}
         <Link
           to="/faculty/users"

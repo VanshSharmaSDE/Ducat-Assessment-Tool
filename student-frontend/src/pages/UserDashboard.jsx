@@ -93,7 +93,7 @@ export default function UserDashboard() {
           </div>
 
           {/* Action buttons in a straight horizontal line */}
-          <div className="mt-6 flex items-center gap-3 overflow-x-auto pb-1 sm:pb-0 scrollbar-none flex-nowrap">
+          <div data-tour="student-quick-actions" className="mt-6 flex items-center gap-3 overflow-x-auto pb-1 sm:pb-0 scrollbar-none flex-nowrap">
             <Link
               to="/exams"
               className="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#4f6bf7] hover:bg-[#3b5bf6] text-white font-semibold text-xs sm:text-sm shadow-md shadow-[#4f6bf7]/25 transition-all"
@@ -127,7 +127,7 @@ export default function UserDashboard() {
       </div>
 
       {/* Metrics Row (styled to match design reference) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div data-tour="student-metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Featured Gradient Card (like top cards in reference) */}
         <div className="bg-gradient-to-r from-[#4f6bf7] to-[#6073ea] text-white rounded-2xl p-5 shadow-lg shadow-[#4f6bf7]/20 relative overflow-hidden">
           <div className="flex items-center justify-between relative z-10">
@@ -180,7 +180,7 @@ export default function UserDashboard() {
       {/* Grid: Active Exams & Recent Attempts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
         {/* Left Column: Available Exams */}
-        <div className="lg:col-span-2 flex flex-col space-y-4">
+        <div data-tour="student-scheduled-exams" className="lg:col-span-2 flex flex-col space-y-4">
           <div className="flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <Layers className="w-5 h-5 text-blue-600" />
@@ -313,7 +313,7 @@ export default function UserDashboard() {
 
         {/* Right Column: Recent Results & Upcoming */}
         <div className="space-y-6">
-          <div className="space-y-3">
+          <div data-tour="student-recent-attempts" className="space-y-3">
             <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
               <Award className="w-5 h-5 text-blue-600" />
               Recent Attempts
@@ -371,7 +371,7 @@ export default function UserDashboard() {
               New to CodeAssess? Review fullscreen proctoring, anti-cheating policies, and Docker execution scoring rules before starting any assessment.
             </p>
             <Link
-              to="/faq"
+              to="/docs"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4f6bf7] hover:underline pt-0.5"
             >
               <span>View Instructions & FAQ</span>
@@ -403,7 +403,7 @@ export default function UserDashboard() {
           </div>
 
           {upcomingExams.length > 0 && (
-            <div className="space-y-3">
+            <div data-tour="student-recent-attempts" className="space-y-3">
               <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-blue-600" />
                 Upcoming Exams

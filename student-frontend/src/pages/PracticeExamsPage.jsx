@@ -83,7 +83,7 @@ export default function PracticeExamsPage() {
       </div>
 
       {/* Search and Filters */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div data-tour="student-practice-filters" className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -110,6 +110,7 @@ export default function PracticeExamsPage() {
       </div>
 
       {/* Practice Exam Cards Grid */}
+      <div data-tour="student-practice-grid">
       {filteredExams.length === 0 ? (
         <div className="p-12 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 shadow-sm space-y-3">
           <Code2 className="w-12 h-12 mx-auto text-slate-400 dark:text-slate-500" />
@@ -244,6 +245,7 @@ export default function PracticeExamsPage() {
           })}
         </div>
       )}
+    </div>
     </div>
   );
 }

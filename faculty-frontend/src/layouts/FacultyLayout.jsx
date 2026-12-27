@@ -3,6 +3,7 @@ import { Outlet, NavLink, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getProfilePictureUrl, handleAvatarError } from '../utils/imageUrl';
 import logo from '../assets/logo.jpeg';
+import GuidedTour from '../components/GuidedTour';
 import {
   LayoutDashboard,
   FileCheck2,
@@ -162,6 +163,9 @@ export default function FacultyLayout() {
           className="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-xs md:hidden"
         />
       )}
+
+      {/* First-login Guided Tour */}
+      <GuidedTour />
     </div>
   );
 }

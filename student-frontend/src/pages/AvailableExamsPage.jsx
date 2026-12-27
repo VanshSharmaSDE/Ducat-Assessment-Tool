@@ -83,7 +83,7 @@ export default function AvailableExamsPage() {
         </div>
 
         {/* Search & Filter */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div data-tour="student-exams-filters" className="flex flex-wrap items-center gap-3">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
@@ -110,6 +110,7 @@ export default function AvailableExamsPage() {
       </div>
 
       {/* Grid of Exam Cards */}
+      <div data-tour="student-exams-grid">
       {filteredExams.length === 0 ? (
         <div className="p-12 text-center rounded-2xl bg-white border border-slate-200 text-slate-500 shadow-sm">
           <BookOpen className="w-12 h-12 mx-auto text-slate-400 mb-3" />
@@ -247,6 +248,7 @@ export default function AvailableExamsPage() {
           })}
         </div>
       )}
+      </div>
     </div>
   );
 }
