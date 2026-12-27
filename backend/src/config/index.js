@@ -3,14 +3,16 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+const isProd = (process.env.NODE_ENV || 'development') === 'production';
+
 export const config = {
   env: process.env.NODE_ENV || 'development',
   port: parseInt(process.env.PORT || '5000', 10),
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
-  studentUrl: process.env.STUDENT_URL || process.env.CLIENT_URL || 'http://localhost:5173',
-  facultyUrl: process.env.FACULTY_URL || 'http://localhost:5175',
-  adminUrl: process.env.ADMIN_URL || 'http://localhost:5174',
-  apiUrl: process.env.API_URL || `http://localhost:${parseInt(process.env.PORT || '5000', 10)}`,
+  clientUrl: process.env.CLIENT_URL || (isProd ? 'https://skillcodex.tech' : 'http://localhost:5173'),
+  studentUrl: process.env.STUDENT_URL || process.env.CLIENT_URL || (isProd ? 'https://skillcodex.tech' : 'http://localhost:5173'),
+  facultyUrl: process.env.FACULTY_URL || (isProd ? 'https://faculty.skillcodex.tech' : 'http://localhost:5175'),
+  adminUrl: process.env.ADMIN_URL || (isProd ? 'https://admin.skillcodex.tech' : 'http://localhost:5174'),
+  apiUrl: process.env.API_URL || (isProd ? 'https://api.skillcodex.tech' : `http://localhost:${parseInt(process.env.PORT || '5000', 10)}`),
 
   mongo: {
     uri: process.env.MONGO_URI || 'mongodb://localhost:27017/coding_assessment',

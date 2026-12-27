@@ -15,11 +15,17 @@ import { logger } from '../utils/logger.js';
 
 function getFacultyBaseUrl() {
   const url = config.facultyUrl || 'https://faculty.skillcodex.tech';
+  if (config.env === 'production' && /localhost|127\.0\.0\.1/.test(url)) {
+    return 'https://faculty.skillcodex.tech';
+  }
   return url.replace(/\/$/, '');
 }
 
 function getStudentBaseUrl() {
   const url = config.studentUrl || config.clientUrl || 'https://skillcodex.tech';
+  if (config.env === 'production' && /localhost|127\.0\.0\.1/.test(url)) {
+    return 'https://skillcodex.tech';
+  }
   return url.replace(/\/$/, '');
 }
 
