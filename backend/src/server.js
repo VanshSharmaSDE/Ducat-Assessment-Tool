@@ -40,9 +40,15 @@ app.use(
 const allowedOrigins = [
   config.clientUrl,
   'https://skillcodex.tech',
+  'https://faculty.skillcodex.tech',
+  'https://admin.skillcodex.tech',
   'https://api.skillcodex.tech',
   'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:5175',
+  'http://127.0.0.1:5174',
   'http://127.0.0.1:5173',
+  'http://127.0.0.1:5175',
   'http://localhost:5000',
   'http://127.0.0.1:5000',
 ].filter(Boolean);

@@ -77,7 +77,8 @@ export function SocketProvider({ children }) {
       // If primary origin URL fails and we are on a custom domain, attempt api subdomain fallback
       if (!hasConnected && connectErrors >= 2) {
         const { protocol, hostname } = window.location;
-        const apiFallback = `${protocol}//api.${hostname.replace(/^www\./, '')}`;
+        const rootHost = hostname.replace(/^(www|admin|faculty|student)\./, '');
+        const apiFallback = `${protocol}//api.${rootHost}`;
         if (primaryUrl !== apiFallback) {
           try {
             activeSocket.disconnect();
