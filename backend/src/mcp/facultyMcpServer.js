@@ -9,7 +9,7 @@ import { Technology } from '../models/Technology.js';
 import { SUPPORTED_LANGUAGES, DEFAULT_STARTER_CODE } from '../utils/starterCode.js';
 
 function getFrontendBaseUrl() {
-  const url = config.clientUrl || 'http://localhost:5173';
+  const url = config.clientUrl || 'https://faculty.skillcodex.tech';
   return url.replace(/\/$/, '');
 }
 
