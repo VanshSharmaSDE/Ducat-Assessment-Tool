@@ -6,7 +6,12 @@ import { useAuth } from './context/AuthContext';
 import UserLayout from './layouts/UserLayout';
 import ExamLayout from './layouts/ExamLayout';
 
-// Auth Page
+// Public & Auth Pages
+import LandingPage from './pages/LandingPage';
+import AboutPage from './pages/AboutPage';
+import LanguagesPage from './pages/LanguagesPage';
+import ExamRulesPage from './pages/ExamRulesPage';
+import PublicFaqPage from './pages/PublicFaqPage';
 import LoginPage from './pages/LoginPage';
 
 // Student Pages
@@ -61,11 +66,15 @@ function RequireStudentAuth({ children }) {
 export default function App() {
   return (
     <Routes>
+      {/* Public Pages - accessible to everyone */}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/languages" element={<LanguagesPage />} />
+      <Route path="/rules" element={<ExamRulesPage />} />
+      <Route path="/help" element={<PublicFaqPage />} />
+
       {/* Public Auth Route */}
       <Route path="/login" element={<LoginPage />} />
-
-      {/* Root Landing Route */}
-      <Route path="/" element={<StudentHomeRedirect />} />
 
       {/* Fullscreen Exam Session Route */}
       <Route
