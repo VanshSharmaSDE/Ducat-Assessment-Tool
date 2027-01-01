@@ -1,0 +1,41 @@
+name: Deploy to Hostinger VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      deploy_all:
+        description: "Force rebuild/restart all apps (true/false)"
+        required: false
+        default: "false"
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          command_timeout: 15m
+          script: |
+            set -e
+            cd /var/www/Ducat-Assessment-Tool
+            git fetch origin main
+            PREV_COMMIT=$(git rev-parse HEAD)
+            git reset --hard origin/main
+            NEW_COMMIT=$(git rev-parse HEAD)
+            export PREV_COMMIT
+            export NEW_COMMIT
+            export DEPLOY_ALL="${{ github.event.inputs.deploy_all || 'false' }}"
+            chmod +x scripts/deploy.sh
+            bash scripts/deploy.sh
