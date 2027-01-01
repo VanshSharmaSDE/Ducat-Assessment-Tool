@@ -12,9 +12,9 @@ import { Exam } from '../models/Exam.js';
 import { SUPPORTED_LANGUAGES, DEFAULT_STARTER_CODE } from '../utils/starterCode.js';
 import { logger } from '../utils/logger.js';
 
-const DEMO_ORG_NAME = 'ShapeMySkills';
-const DEMO_TECH_NAME = 'JavaScript';
-const DEMO_BATCH_NAME = 'Demo-Batch-2026';
+const DEMO_ORG_NAME = 'Demo';
+const DEMO_TECH_NAME = 'Demo';
+const DEMO_BATCH_NAME = 'Demo';
 
 const DEMO_FACULTY_EMAIL = 'faculty@demo.skillcodex.tech';
 const DEMO_FACULTY_ID = 'FAC-DEMO-001';
@@ -24,14 +24,15 @@ const DEMO_STUDENT_EMAIL = 'student@demo.skillcodex.tech';
 const DEMO_STUDENT_ID = 'STU-DEMO-001';
 const DEMO_STUDENT_PASSWORD = 'Student@123';
 
-const DEMO_EXAM_TITLE = 'Demo JavaScript Assessment';
+const DEMO_QUESTION_TITLE = 'Demo Question';
+const DEMO_EXAM_TITLE = 'Demo Exam';
 
 /**
- * Idempotently seeds a complete demo set owned by a demo FACULTY account (NOT admin):
+ * Idempotently seeds ONE minimal demo set owned by a demo FACULTY account (NOT admin):
  * - 1 Demo Faculty login
- * - 1 Demo Organization, 1 Technology, 1 Batch
- * - 1 Demo Student login (createdBy the demo faculty, assigned to Demo Batch)
- * - 2 Demo MCQs + 1 Demo Coding Question with 3 TestCases (createdBy the demo faculty)
+ * - 1 Demo Organization, 1 Demo Technology, 1 Demo Batch (all named "Demo")
+ * - 1 Demo Student login (createdBy the demo faculty)
+ * - 1 Demo Coding Question with 2 TestCases (createdBy the demo faculty)
  * - 1 Demo Exam (createdBy the demo faculty, published & active)
  *
  * Safe to run on every backend restart: skips anything that already exists.
@@ -42,11 +43,10 @@ export async function seedDemoData(exitOnComplete = false) {
 
     let createdCount = 0;
 
-    // 1. Demo Faculty (never overwrites if already exists)
+    // 1. Demo Faculty
     let faculty = await User.findOne({
       $or: [{ email: DEMO_FACULTY_EMAIL }, { facultyId: DEMO_FACULTY_ID }],
     });
-
     if (!faculty) {
       const passwordHash = await bcrypt.hash(DEMO_FACULTY_PASSWORD, 10);
       faculty = await User.create({
@@ -71,14 +71,12 @@ export async function seedDemoData(exitOnComplete = false) {
     if (!org) {
       org = await Organization.create({
         name: DEMO_ORG_NAME,
-        code: 'SMS',
-        description: 'Demo organization for ShapeMySkills Pvt. Ltd.',
-        website: 'https://shapemyskills.in/',
+        code: 'DEMO',
+        description: 'Demo organization',
         createdBy: faculty._id,
         isActive: true,
       });
       createdCount += 1;
-      logger.info(`[Demo Seeder] Created demo organization: ${DEMO_ORG_NAME}`);
     }
 
     // 3. Demo Technology
@@ -87,12 +85,11 @@ export async function seedDemoData(exitOnComplete = false) {
       tech = await Technology.create({
         name: DEMO_TECH_NAME,
         organization: DEMO_ORG_NAME,
-        description: 'Core JavaScript fundamentals and problem solving',
+        description: 'Demo technology',
         createdBy: faculty._id,
         isActive: true,
       });
       createdCount += 1;
-      logger.info(`[Demo Seeder] Created demo technology: ${DEMO_TECH_NAME}`);
     }
 
     // 4. Demo Batch
@@ -107,14 +104,13 @@ export async function seedDemoData(exitOnComplete = false) {
         name: DEMO_BATCH_NAME,
         technology: DEMO_TECH_NAME,
         organization: DEMO_ORG_NAME,
-        department: 'Computer Science',
-        description: 'Demo student cohort for testing exams and workflows',
+        department: 'Demo',
+        description: 'Demo batch',
         createdBy: faculty._id,
         assignedFaculties: [faculty._id],
         isActive: true,
       });
       createdCount += 1;
-      logger.info(`[Demo Seeder] Created demo batch: ${DEMO_BATCH_NAME}`);
     }
 
     // 5. Demo Student (created BY the demo faculty, NOT admin)
@@ -145,51 +141,15 @@ export async function seedDemoData(exitOnComplete = false) {
       logger.info(`[Demo Seeder] Created demo student: ${DEMO_STUDENT_EMAIL} / ${DEMO_STUDENT_ID}`);
     }
 
-    // 6. Demo Questions (created BY the demo faculty, NOT admin)
-    const demoMcqs = [
-      {
-        title: 'Demo MCQ: Strict Equality in JavaScript',
-        description: 'What is the output of `console.log(5 === "5")` in JavaScript?',
-        options: [{ text: 'true' }, { text: 'false' }, { text: 'undefined' }, { text: 'TypeError' }],
-        correctAnswer: 1,
-        difficulty: 'EASY',
-        marks: 2,
-        explanation: 'The strict equality operator (===) compares both value and type without coercion, so 5 (number) !== "5" (string).',
-      },
-      {
-        title: 'Demo MCQ: Array Method for Filtering',
-        description: 'Which JavaScript array method returns a new array containing only elements that satisfy a given condition?',
-        options: [{ text: 'map()' }, { text: 'reduce()' }, { text: 'filter()' }, { text: 'forEach()' }],
-        correctAnswer: 2,
-        difficulty: 'EASY',
-        marks: 2,
-        explanation: 'filter() creates a new array with all elements that pass the test implemented by the provided function.',
-      },
-    ];
-
-    const questionEntries = [];
-    for (const mcq of demoMcqs) {
-      let q = await Question.findOne({ title: mcq.title, createdBy: faculty._id });
-      if (!q) {
-        q = await Question.create({
-          ...mcq,
-          type: 'MCQ',
-          createdBy: faculty._id,
-        });
-        createdCount += 1;
-      }
-      questionEntries.push({ questionId: q._id, marks: q.marks, order: questionEntries.length });
-    }
-
-    const codingTitle = 'Demo Coding: Sum of Two Numbers';
-    let codingQ = await Question.findOne({ title: codingTitle, createdBy: faculty._id });
-    if (!codingQ) {
+    // 6. One Demo Coding Question (created BY the demo faculty, NOT admin)
+    let question = await Question.findOne({ title: DEMO_QUESTION_TITLE, createdBy: faculty._id });
+    if (!question) {
       const starterMap = new Map();
       for (const lang of SUPPORTED_LANGUAGES) {
         starterMap.set(lang, DEFAULT_STARTER_CODE[lang] || '');
       }
-      codingQ = await Question.create({
-        title: codingTitle,
+      question = await Question.create({
+        title: DEMO_QUESTION_TITLE,
         description: 'Given two space-separated integers A and B, print their sum.',
         type: 'CODING',
         inputFormat: 'A single line containing two space-separated integers A and B.',
@@ -197,7 +157,7 @@ export async function seedDemoData(exitOnComplete = false) {
         constraints: '-10^9 <= A, B <= 10^9',
         examples: [{ input: '3 7', output: '10', explanation: '3 + 7 equals 10.' }],
         difficulty: 'EASY',
-        marks: 16,
+        marks: 10,
         allowedLanguages: SUPPORTED_LANGUAGES,
         starterCode: starterMap,
         timeLimit: 2,
@@ -206,32 +166,29 @@ export async function seedDemoData(exitOnComplete = false) {
         createdBy: faculty._id,
       });
       await TestCase.insertMany([
-        { questionId: codingQ._id, input: '3 7\n', expectedOutput: '10', isHidden: false, marks: 4, order: 0 },
-        { questionId: codingQ._id, input: '-5 12\n', expectedOutput: '7', isHidden: true, marks: 6, order: 1 },
-        { questionId: codingQ._id, input: '100 250\n', expectedOutput: '350', isHidden: true, marks: 6, order: 2 },
+        { questionId: question._id, input: '3 7\n', expectedOutput: '10', isHidden: false, marks: 5, order: 0 },
+        { questionId: question._id, input: '10 20\n', expectedOutput: '30', isHidden: true, marks: 5, order: 1 },
       ]);
       createdCount += 1;
     }
-    questionEntries.push({ questionId: codingQ._id, marks: codingQ.marks, order: questionEntries.length });
 
-    // 7. Demo Exam (created BY the demo faculty, NOT admin)
+    // 7. One Demo Exam (created BY the demo faculty, NOT admin)
     const existingExam = await Exam.findOne({ title: DEMO_EXAM_TITLE, createdBy: faculty._id });
     if (!existingExam) {
       const now = Date.now();
-      const totalMarks = questionEntries.reduce((sum, q) => sum + q.marks, 0);
       await Exam.create({
         title: DEMO_EXAM_TITLE,
-        description: 'Demo assessment created automatically for faculty & student testing.',
+        description: 'Demo exam created by Demo Faculty.',
         duration: 30,
         startDate: new Date(now - 60 * 60 * 1000),
         endDate: new Date(now + 365 * 24 * 60 * 60 * 1000),
-        totalMarks,
-        passingMarks: Math.round(totalMarks * 0.4),
+        totalMarks: 10,
+        passingMarks: 4,
         difficulty: 'BEGINNER',
         status: 'ACTIVE',
         isPublished: true,
         isPractice: false,
-        questions: questionEntries,
+        questions: [{ questionId: question._id, marks: 10, order: 0 }],
         randomizeQuestions: false,
         allowCodeRun: true,
         maxViolations: 5,
@@ -258,7 +215,6 @@ export async function seedDemoData(exitOnComplete = false) {
   }
 }
 
-// Allow running standalone: node src/scripts/seedDemoData.js
 const isDirectRun =
   process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isDirectRun) {
