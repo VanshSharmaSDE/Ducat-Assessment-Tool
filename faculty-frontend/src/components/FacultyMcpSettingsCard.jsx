@@ -145,7 +145,7 @@ export default function FacultyMcpSettingsCard() {
                 MCP Access Not Enabled
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                AI Assistant (MCP) access is currently disabled for your faculty account. Please ask your system administrator to enable it in Admin Settings.
+                AI Assistant (MCP) access is currently disabled for your faculty account. Please ask your system administrator to enable it.
               </p>
             </div>
           </div>
