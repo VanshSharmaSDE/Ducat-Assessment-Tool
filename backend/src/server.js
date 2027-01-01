@@ -10,6 +10,7 @@ import { initSocket } from './socket.js';
 import { startContainerPool, stopContainerPool } from './execution/containerPool.js';
 import { startWorker } from './workers/evaluationWorker.js';
 import { seedPracticeExams } from './scripts/seedPracticeExams.js';
+import { seedDemoData } from './scripts/seedDemoData.js';
 import { generalLimiter } from './middleware/rateLimiter.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import apiRouter from './routes/index.js';
@@ -125,6 +126,11 @@ export async function startServer() {
     // Auto-seed practice exams & questions in the background (non-blocking)
     seedPracticeExams(false).catch((err) => {
       logger.warn(`[Auto-Seed] Practice exams auto-seed failed: ${err.message}`);
+    });
+
+    // Auto-seed faculty-owned demo data if missing (idempotent, non-blocking)
+    seedDemoData(false).catch((err) => {
+      logger.warn(`[Auto-Seed] Demo data auto-seed failed: ${err.message}`);
     });
 
     // 2. Start the warm sandbox containers (java / python / js / c / cpp / sql). Non-fatal without Docker.
