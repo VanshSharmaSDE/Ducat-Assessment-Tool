@@ -5,6 +5,7 @@ import examRoutes from './examRoutes.js';
 import questionRoutes from './questionRoutes.js';
 import resultRoutes from './resultRoutes.js';
 import adminRoutes from './adminRoutes.js';
+import adminDangerRoutes from './adminDangerRoutes.js';
 import mcpTokenRoutes from './mcpTokenRoutes.js';
 
 const router = Router();
@@ -22,6 +23,7 @@ router.use('/users', userRoutes);
 router.use('/exams', examRoutes);
 router.use('/questions', questionRoutes);
 router.use('/results', resultRoutes);
+router.use('/admin/purge', adminDangerRoutes);
 router.use('/admin', adminRoutes);
 router.use('/faculty', adminRoutes);
 router.use('/mcp-tokens', mcpTokenRoutes);

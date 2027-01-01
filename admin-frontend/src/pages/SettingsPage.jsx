@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
+import AdminDangerZoneCard from '../components/AdminDangerZoneCard';
 import {
   Sun,
   Moon,
@@ -199,6 +200,9 @@ export default function SettingsPage() {
           </div>
         </section>
       )}
+
+      {/* Danger Zone - Admin Only Bulk Deletion */}
+      {isAdmin && <AdminDangerZoneCard />}
 
       {/* Session & Account */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
