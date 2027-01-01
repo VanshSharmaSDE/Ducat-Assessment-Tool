@@ -104,21 +104,19 @@ export default function LoginPage() {
     <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden bg-slate-50 dark:bg-slate-950 font-sans select-none transition-colors duration-500">
       {/* Background Photography with CSS Theme-Adaptive Tweaks */}
       <div
-        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 ease-in-out ${
-          isDark
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 ease-in-out ${isDark
             ? 'filter brightness-[0.25] contrast-[1.2] grayscale-[0.3] saturate-[0.85]'
             : 'filter brightness-[1.0] contrast-[1.0] saturate-[0.95]'
-        }`}
+          }`}
         style={{ backgroundImage: `url(${loginBg})` }}
       />
 
       {/* Atmospheric Theme-Adaptive Gradient Overlay */}
       <div
-        className={`absolute inset-0 transition-all duration-700 backdrop-blur-[1px] ${
-          isDark
+        className={`absolute inset-0 transition-all duration-700 backdrop-blur-[1px] ${isDark
             ? 'bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/75'
             : 'bg-gradient-to-r from-slate-50/95 via-white/85 to-blue-50/70'
-        }`}
+          }`}
       />
 
       {/* Top Right: Theme Toggle Button */}
@@ -126,11 +124,10 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={toggleTheme}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md border text-xs font-semibold transition-all cursor-pointer shadow-md ${
-            isDark
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-full backdrop-blur-md border text-xs font-semibold transition-all cursor-pointer shadow-md ${isDark
               ? 'bg-black/50 hover:bg-black/75 text-white/90 hover:text-white border-white/15'
               : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200 shadow-slate-900/10'
-          }`}
+            }`}
           title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}
         >
           {isDark ? (
@@ -150,9 +147,11 @@ export default function LoginPage() {
       {/* Top Left Header: Brand Logo & Title */}
       <header className="relative z-10 p-6 sm:p-10 lg:p-12">
         <div className="flex items-center gap-4">
-          <div className="bg-[#fff] dark:bg-white rounded-2xl sm:px-5 sm:py-3 shadow-lg shadow-slate-900/10 border border-slate-200/90 dark:border-white w-[170px] sm:w-[210px] md:w-[240px] transition-all">
-            <img src={logo} alt="Shape My Skills by DUCAT" className="w-full h-auto object-contain rounded-2xl" />
-          </div>
+          <Link to="/" className="flex items-center gap-3 shrink-0">
+            <div className="bg-[#fff] dark:bg-white rounded-2xl sm:px-5 sm:py-3 shadow-lg shadow-slate-900/10 border border-slate-200/90 dark:border-white w-[170px] sm:w-[210px] md:w-[240px] transition-all">
+              <img src={logo} alt="Shape My Skills by DUCAT" className="w-full h-auto object-contain rounded-2xl" />
+            </div>
+          </Link>
           <div className="hidden sm:flex flex-col">
             <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white leading-none">
               CodeAssess
