@@ -19,33 +19,41 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Validate deployment configuration
+      - name: Configure SSH Key
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST || vars.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER || vars.VPS_USER }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
         run: |
-          if [[ -z "$VPS_HOST" || -z "$VPS_USER" || -z "$VPS_SSH_KEY" ]]; then
-            echo "::error::Set VPS_HOST and VPS_USER as GitHub Secrets or Variables, and VPS_SSH_KEY as a GitHub Secret."
-            exit 1
-          fi
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          # Write key cleanly (strip any CR chars and guarantee trailing newline)
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${VPS_PORT:-22}" -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
       - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.VPS_HOST || vars.VPS_HOST }}
-          username: ${{ secrets.VPS_USER || vars.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT || vars.VPS_PORT || '22' }}
-          command_timeout: 15m
-          script: |
-            set -e
-            cd /var/www/Ducat-Assessment-Tool
-            git fetch origin main
-            PREV_COMMIT=$(git rev-parse HEAD)
-            git reset --hard origin/main
-            NEW_COMMIT=$(git rev-parse HEAD)
-            export PREV_COMMIT
-            export NEW_COMMIT
-            export DEPLOY_ALL="${{ github.event.inputs.deploy_all || 'false' }}"
-            chmod +x scripts/deploy.sh
-            bash scripts/deploy.sh
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          DEPLOY_ALL: ${{ github.event.inputs.deploy_all || 'false' }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${VPS_PORT:-22}" -o StrictHostKeyChecking=no "${VPS_USER}@${VPS_HOST}" \
+            "DEPLOY_ALL='$DEPLOY_ALL' bash -s" <<'EOF'
+          set -e
+          cd /var/www/Ducat-Assessment-Tool
+          git fetch origin main
+          PREV_COMMIT=$(git rev-parse HEAD)
+          git reset --hard origin/main
+          NEW_COMMIT=$(git rev-parse HEAD)
+          export PREV_COMMIT
+          export NEW_COMMIT
+          export DEPLOY_ALL
+          chmod +x scripts/deploy.sh
+          bash scripts/deploy.sh
+          EOF
+
+      - name: Cleanup SSH Key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
