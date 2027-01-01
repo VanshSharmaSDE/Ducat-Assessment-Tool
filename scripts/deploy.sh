@@ -1,6 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Ensure Node, npm, and pm2 are on PATH in non-interactive SSH sessions (including nvm)
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+if [ -s "$HOME/.nvm/nvm.sh" ]; then
+  export NVM_DIR="$HOME/.nvm"
+  # shellcheck disable=SC1091
+  . "$NVM_DIR/nvm.sh"
+fi
+if [ -s "/root/.nvm/nvm.sh" ] && ! command -v npm >/dev/null 2>&1; then
+  export NVM_DIR="/root/.nvm"
+  # shellcheck disable=SC1091
+  . "$NVM_DIR/nvm.sh"
+fi
+if [ -d "$HOME/.nvm/versions/node" ] && ! command -v npm >/dev/null 2>&1; then
+  LATEST_NODE=$(ls -1 "$HOME/.nvm/versions/node" | sort -V | tail -n 1)
+  [ -n "$LATEST_NODE" ] && export PATH="$HOME/.nvm/versions/node/$LATEST_NODE/bin:$PATH"
+fi
+
 APP_DIR="/var/www/Ducat-Assessment-Tool"
 cd "$APP_DIR"
 
