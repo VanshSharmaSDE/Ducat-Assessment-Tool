@@ -151,6 +151,10 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    mcpEnabled: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

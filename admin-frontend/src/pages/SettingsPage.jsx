@@ -4,6 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import AdminDangerZoneCard from '../components/AdminDangerZoneCard';
+import AdminFacultyMcpCard from '../components/AdminFacultyMcpCard';
 import {
   Sun,
   Moon,
@@ -201,7 +202,10 @@ export default function SettingsPage() {
         </section>
       )}
 
-      {/* Danger Zone - Admin Only Bulk Deletion */}
+      {/* Faculty MCP Access Control - Admin Only */}
+      {isAdmin && <AdminFacultyMcpCard />}
+
+      {/* Bulk Deletion - Admin Only */}
       {isAdmin && <AdminDangerZoneCard />}
 
       {/* Session & Account */}

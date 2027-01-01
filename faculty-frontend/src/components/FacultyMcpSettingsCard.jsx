@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
 import {
   Plug,
@@ -29,6 +30,9 @@ function getMcpEndpointUrl() {
 }
 
 export default function FacultyMcpSettingsCard() {
+  const { user } = useAuth();
+  const isMcpEnabled = Boolean(user?.mcpEnabled);
+
   const [tokens, setTokens] = useState([]);
   const [loading, setLoading] = useState(true);
   const [label, setLabel] = useState('');
@@ -54,8 +58,12 @@ export default function FacultyMcpSettingsCard() {
   }, []);
 
   useEffect(() => {
-    fetchTokens();
-  }, [fetchTokens]);
+    if (isMcpEnabled) {
+      fetchTokens();
+    } else {
+      setLoading(false);
+    }
+  }, [fetchTokens, isMcpEnabled]);
 
   const handleCopy = async (text, key) => {
     try {
@@ -129,6 +137,20 @@ export default function FacultyMcpSettingsCard() {
       </div>
 
       <div className="p-6 space-y-5">
+        {!isMcpEnabled ? (
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                MCP Access Not Enabled
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                AI Assistant (MCP) access is currently disabled for your faculty account. Please ask your system administrator to enable it in Admin Settings.
+              </p>
+            </div>
+          </div>
+        ) : (
+        <>
         <div className="space-y-1">
           <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
             <Plug className="w-4 h-4 text-[#4f6bf7]" />
@@ -305,6 +327,8 @@ export default function FacultyMcpSettingsCard() {
             {configSnippet}
           </pre>
         </div>
+        </>
+        )}
       </div>
     </section>
   );

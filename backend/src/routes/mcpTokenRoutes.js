@@ -12,6 +12,13 @@ function requireFacultyOnly(req, res, next) {
       errorCode: 'FORBIDDEN',
     });
   }
+  if (!req.user.mcpEnabled) {
+    return res.status(403).json({
+      success: false,
+      message: 'MCP access is not enabled for your faculty account. Contact your administrator to enable it.',
+      errorCode: 'MCP_DISABLED',
+    });
+  }
   next();
 }
 

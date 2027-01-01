@@ -110,22 +110,22 @@ export default function AdminDangerZoneCard() {
   };
 
   return (
-    <section className="bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/70 rounded-2xl shadow-sm overflow-hidden">
-      <div className="px-6 py-3.5 border-b border-rose-100 dark:border-rose-900/50 bg-rose-50/70 dark:bg-rose-950/30 flex items-center justify-between gap-2">
+    <section className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+      <div className="px-6 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-          <h2 className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
-            Danger Zone — Bulk Data Deletion
+          <AlertTriangle className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Bulk Data Deletion
           </h2>
         </div>
-        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-rose-950 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
           Admin Only • 2-Step Confirmation
         </span>
       </div>
 
       <div className="p-6 space-y-5">
-        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-          Permanently clear specific collections or wipe all platform data. Every action requires <strong>two separate confirmations</strong> (including typing <code className="font-mono font-bold text-rose-600">DELETE</code>) and cannot be undone.
+        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl">
+          Permanently clear specific collections or wipe all platform data. Every action requires <strong>two separate confirmations</strong> (including typing <code className="font-mono font-bold text-slate-800 dark:text-slate-100">DELETE</code>) and cannot be undone.
         </p>
 
         {feedback && (
@@ -159,7 +159,7 @@ export default function AdminDangerZoneCard() {
           ))}
         </div>
 
-        <div className="pt-4 border-t border-rose-100 dark:border-rose-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-0.5">
             <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
               Delete All Platform Data

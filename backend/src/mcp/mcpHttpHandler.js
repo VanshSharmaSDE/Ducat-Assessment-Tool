@@ -64,6 +64,15 @@ async function authenticateMcpRequest(req) {
     };
   }
 
+  if (!user.mcpEnabled) {
+    return {
+      error: {
+        status: 403,
+        message: 'MCP access has been disabled for this faculty account by the administrator.',
+      },
+    };
+  }
+
   // Record usage timestamp without blocking response
   McpToken.updateOne({ _id: tokenDoc._id }, { $set: { lastUsedAt: new Date() } }).catch(() => {});
 

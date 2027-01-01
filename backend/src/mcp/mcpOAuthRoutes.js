@@ -245,6 +245,20 @@ router.post('/oauth/authorize', async (req, res) => {
       );
     }
 
+    if (!user.mcpEnabled) {
+      return res.status(403).send(
+        renderAuthorizePage({
+          clientId,
+          redirectUri,
+          state,
+          codeChallenge,
+          codeChallengeMethod,
+          scope,
+          error: 'MCP access is not enabled for your account. Please ask your administrator to enable it in Admin Settings.',
+        })
+      );
+    }
+
     const code = crypto.randomBytes(24).toString('hex');
     authCodes.set(code, {
       userId: String(user._id),
